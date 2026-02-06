@@ -1,0 +1,21 @@
+{
+  "frontend/src/App.tsx": "Main application component that sets up TanStack Router with role-based routes for Entry, Faculty dashboard, Student dashboard, and Student scanner, using a properly named RootLayout component to avoid React hooks linting errors.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations including user profiles, student registration, faculty/student data fetching, attendance session management, and QR code scanning with proper cache invalidation.",
+  "frontend/src/components/AppShell.tsx": "Shared layout component that wraps authenticated pages with TopNav navigation and footer, providing consistent structure across the application.",
+  "frontend/src/components/TopNav.tsx": "Navigation header component that displays role-specific navigation links (Faculty/Student dashboards and scanner), user profile information, and sign-out functionality.",
+  "frontend/src/components/auth/RequireAuth.tsx": "Route guard component that ensures users are authenticated before accessing protected routes, redirecting to entry page if not logged in.",
+  "frontend/src/components/auth/RequireRole.tsx": "Role-based access control component that restricts routes to specific user roles (Faculty/Student) and displays access denied messages for unauthorized users.",
+  "frontend/src/pages/Entry.tsx": "Login and onboarding page that handles Internet Identity authentication, first-time profile setup with name collection, and role selection (Faculty/Student) with appropriate backend registration.",
+  "frontend/src/pages/faculty/FacultyDashboard.tsx": "Faculty portal main page with tabbed interface for QR code generation and student records management, coordinating between session creation and student detail viewing.",
+  "frontend/src/pages/faculty/GenerateSessionQRCard.tsx": "Faculty component for creating attendance sessions and generating QR codes using HTML5 canvas with a simple pattern-based visualization, displaying the scannable code with session details.",
+  "frontend/src/pages/faculty/StudentList.tsx": "Faculty component that displays searchable list of registered students with filtering capability, allowing faculty to select students to view detailed information.",
+  "frontend/src/pages/faculty/StudentDetailPanel.tsx": "Faculty component that displays comprehensive student information including demographics, academic records, and attendance history for a selected student, correctly accessing Status enum values.",
+  "frontend/src/pages/student/StudentDashboard.tsx": "Student portal main page displaying the authenticated student's profile information and performance metrics with attendance history visualization.",
+  "frontend/src/pages/student/AttendanceHistory.tsx": "Student component that visualizes attendance records with statistics (present/late counts, attendance rate) and chronological list of attendance events, correctly comparing Status enum values.",
+  "frontend/src/pages/student/StudentScanner.tsx": "Student QR scanner page using useQRScanner hook to capture attendance QR codes via camera, with real-time preview, error handling, and success/failure feedback.",
+  "frontend/src/pages/student/ManualSessionEntry.tsx": "Fallback component for manual session code entry when camera access is unavailable or denied, providing accessibility alternative to QR scanning.",
+  "frontend/index.css": "Global stylesheet with OKLCH-based design system using teal/green primary colors (avoiding blue/purple), defining semantic color tokens for light and dark modes with academic portal aesthetic.",
+  "frontend/tailwind.config.js": "Tailwind configuration extending the theme with custom colors, Inter font family, refined border radius, and custom shadows to support the academic portal design system.",
+  "frontend/src/main.tsx": "Application entry point that sets up React Query and Internet Identity providers, rendering the main App component with correct CSS import path from the same directory.",
+  "frontend/src/index.css": "Global stylesheet with OKLCH-based design system using teal/green primary colors (avoiding blue/purple), defining semantic color tokens for light and dark modes with academic portal aesthetic."
+}

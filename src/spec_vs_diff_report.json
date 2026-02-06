@@ -1,0 +1,105 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-06T07:41:14.461Z",
+  "summary": "The diff adds a new role-based routing/login flow with Internet Identity, faculty and student dashboards, navigation with sign-out, and UI scaffolding for QR generation and QR scanning. However, several core backend persistence/seed requirements are not evidenced, and the faculty QR code generation appears to be a non-functional placeholder that likely cannot be scanned/decoded to recover the session id. Some implemented backend/user model features exceed the requested scope.",
+  "missing_requirements": [
+    {
+      "id": "REQ-3",
+      "requirement": "Data persists across canister upgrades using stable storage patterns appropriate for the template (no external DB).",
+      "reason": "The backend diff shows in-memory Maps for state but no evidence of stable variables, preupgrade/postupgrade hooks, or other stable storage patterns to persist user roles, students, sessions, and attendance across upgrades.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "requirement": "Faculty can create a new attendance session and immediately see a QR code rendered on screen; the QR payload includes enough data to identify the session when scanned (e.g., a session ID created by the backend).",
+      "reason": "The faculty QR rendering draws a deterministic black/white pattern on a canvas and explicitly comments it is a placeholder and not a proper QR encoding. A QR scanner would not reliably decode this into the sessionId payload required for attendance scanning.",
+      "evidence": [
+        "frontend/src/pages/faculty/GenerateSessionQRCard.tsx",
+        "frontend/src/pages/student/StudentScanner.tsx"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "requirement": "Faculty can view a list of students and open a student’s details (at minimum: name and an identifier).",
+      "reason": "The student list query type is DemographicInfo[] (no identifier/principal). The UI then uses a hard-coded anonymous principal ('2vxsx-fae') for every student selection, so faculty cannot open the correct student details by a real identifier.",
+      "evidence": [
+        "frontend/src/hooks/useQueries.ts",
+        "frontend/src/pages/faculty/StudentList.tsx"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "requirement": "Include basic seeded/demo student data for development/testing so the Faculty student list and Student dashboard can display meaningful content without manual data entry.",
+      "reason": "No evidence in the shown backend diff of seeded/demo student records being created on fresh deploy (e.g., initialization code that populates student records). The backend file is truncated and the seed behavior is not visible.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "requirement": "A student principal that has the Student role can resolve to a student record (either via a simple mapping or a selectable link step) to demonstrate the dashboard and attendance flow.",
+      "reason": "The frontend includes a student registration call, but the diff does not show any demo mapping/seed linkage for existing principals on fresh deploy, and the faculty student list does not provide real principals for selection (uses a mock principal).",
+      "evidence": [
+        "frontend/src/pages/faculty/StudentList.tsx",
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Extended student/faculty models with demographic fields (gender/age/email/phone), academic record (GPA, course enrollments), and attendance status values beyond simple presence.",
+      "reason": "The BuildRequest asked for basic student records and a basic performance summary derived from attendance; the added academic record, courses/grades, and extra attendance statuses go beyond what was requested and approaches \"advanced grading/analytics\" territory.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Admin-token/secret-based access control initialization via a URL parameter (caffeineAdminToken) and backend access-control mixin scaffolding.",
+      "reason": "The BuildRequest required Internet Identity authentication and role-based authorization, but did not request an additional secret-token admin bootstrap mechanism passed via URL parameters.",
+      "evidence": [
+        "frontend/src/hooks/useActor.ts",
+        "backend/main.mo"
+      ]
+    },
+    {
+      "description": "Footer attribution link and text ('© 2026. Built with ❤️ using caffeine.ai').",
+      "reason": "Not requested by the BuildRequest; also introduces non-specified branding/attribution content.",
+      "evidence": [
+        "frontend/src/components/AppShell.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.67,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/AppShell.tsx",
+    "frontend/src/components/TopNav.tsx",
+    "frontend/src/components/auth/RequireAuth.tsx",
+    "frontend/src/components/auth/RequireRole.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/index.css",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/Entry.tsx",
+    "frontend/src/pages/faculty/FacultyDashboard.tsx",
+    "frontend/src/pages/faculty/GenerateSessionQRCard.tsx",
+    "frontend/src/pages/faculty/StudentDetailPanel.tsx",
+    "frontend/src/pages/faculty/StudentList.tsx",
+    "frontend/src/pages/student/AttendanceHistory.tsx",
+    "frontend/src/pages/student/ManualSessionEntry.tsx",
+    "frontend/src/pages/student/StudentDashboard.tsx",
+    "frontend/src/pages/student/StudentScanner.tsx",
+    "frontend/src/utils/urlParams.ts",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

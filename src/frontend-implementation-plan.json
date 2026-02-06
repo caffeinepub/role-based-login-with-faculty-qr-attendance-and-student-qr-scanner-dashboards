@@ -1,0 +1,239 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Role-based academic attendance portal (frontend)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Define and apply a consistent academic portal visual theme (non-blue/purple primary) across all new pages, including shared layout primitives.",
+      "acceptanceCriteria": [
+        "All new pages share consistent typography, spacing, and component styling (buttons, cards, headers).",
+        "Theme does not rely on blue/purple as the primary palette."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/index.css",
+          "operation": "modify",
+          "description": "Update the design tokens (CSS variables) and base element styles to establish an academic portal theme with a non-blue/purple primary palette, consistent typography, and spacing defaults used across the app."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme tokens (colors/radius/shadows/typography defaults) as needed to support the portal theme consistently across pages."
+        },
+        {
+          "path": "frontend/public/assets/generated/app-logo.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated academic portal logo asset at frontend/public/assets/generated/app-logo.dim_512x512.png and wire it into the login/header UI. (Generated image requirement)"
+        },
+        {
+          "path": "frontend/public/assets/generated/login-bg.dim_1600x900.png",
+          "operation": "create",
+          "description": "Add the generated subtle campus-themed background asset at frontend/public/assets/generated/login-bg.dim_1600x900.png and wire it into the login/entry screen layout. (Generated image requirement)"
+        },
+        {
+          "path": "frontend/src/ui/AppShell.tsx",
+          "operation": "create",
+          "description": "Create a shared AppShell layout component (header/nav + content container) that applies consistent spacing/typography and surfaces the logo. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/ui/Page.tsx",
+          "operation": "create",
+          "description": "Create a small shared Page wrapper component for consistent page titles, section spacing, and responsive max-width layout. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/main.tsx",
+          "operation": "modify",
+          "description": "Fix the global CSS import to point to the correct stylesheet location (frontend/index.css) so the theme applies to all pages."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement an authenticated entry flow using Internet Identity with role selection (Faculty/Student), with role-based routing and UI guards.",
+      "acceptanceCriteria": [
+        "Unauthenticated users are prompted to sign in with Internet Identity before accessing Faculty/Student pages.",
+        "After signing in, the user can choose Faculty or Student role (or is shown their existing role if already set).",
+        "Role choice is persisted in the backend per authenticated principal and used to route/guard pages."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the top-level App component that initializes routing, shows the authenticated entry flow, and wraps all pages in the shared AppShell. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/auth/useAuthState.ts",
+          "operation": "create",
+          "description": "Add a frontend hook that composes Internet Identity state (useInternetIdentity) with backend role/profile queries (via useActor + React Query) and exposes derived states (isAuthenticated, role, loading). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/auth/RequireAuth.tsx",
+          "operation": "create",
+          "description": "Create a route guard component that blocks protected routes when the user is not authenticated, redirecting to the entry flow and showing an English message if needed. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/auth/RequireRole.tsx",
+          "operation": "create",
+          "description": "Create a role guard component that allows only the appropriate role (Faculty/Student) to access a route; show an English access-denied UI otherwise. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/Entry.tsx",
+          "operation": "create",
+          "description": "Implement the Entry page: Internet Identity sign-in, first-time profile setup (name), and role selection (Faculty/Student) using backend calls, then route to the correct dashboard. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/SignInGate.tsx",
+          "operation": "create",
+          "description": "Create a minimal page used by guards to prompt sign-in with Internet Identity when the user is unauthenticated, with English copy and a sign-in control. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useActor.ts",
+          "operation": "modify",
+          "description": "Ensure actor/identity changes clear cached queries and that logout flows can clear all cached app data (React Query) reliably per the authorization component guidance (no stale role/profile after logout)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Build Faculty portal UI with attendance session QR generation and faculty-only student list + student detail view.",
+      "acceptanceCriteria": [
+        "Faculty can create a new attendance session and immediately see a QR code rendered on screen.",
+        "The QR payload includes enough data to identify the session when scanned (e.g., a session ID created by the backend).",
+        "Faculty can view a list of students and open a student’s details (at minimum: name and an identifier).",
+        "Non-faculty users cannot access the Faculty portal routes (guarded in UI and enforced by backend authorization)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/faculty/FacultyDashboard.tsx",
+          "operation": "create",
+          "description": "Create the Faculty dashboard page that combines QR session creation and student browsing, using shared Page layout and English UI copy. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/faculty/GenerateSessionQRCard.tsx",
+          "operation": "create",
+          "description": "Create a faculty-only card that calls the backend to create an attendance session (course + duration), then renders a QR code containing the returned session ID (string payload). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/faculty/StudentList.tsx",
+          "operation": "create",
+          "description": "Create a student list with search/filter UI that loads the faculty-accessible student list from the backend and allows selecting a student to view details. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/faculty/StudentDetailPanel.tsx",
+          "operation": "create",
+          "description": "Create a student detail panel/page section that displays at least name and an identifier for the selected student; handle backend authorization failures gracefully with English messages. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/auth/RequireRole.tsx",
+          "operation": "modify",
+          "description": "Wire faculty-only route protection for the Faculty portal routes (e.g., Faculty dashboard and student details) and show an access-denied screen for non-faculty roles. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/lib/qr/qrPayload.ts",
+          "operation": "create",
+          "description": "Add a small utility to consistently encode/decode the QR payload (at minimum: a session ID string), validating input and providing English-friendly error messages for invalid payloads. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Build Student attendance scanner page using device camera QR scanning with clear success/failure messaging and a manual session-code fallback.",
+      "acceptanceCriteria": [
+        "Student can click an “Open Scanner” control to request camera permission and start scanning.",
+        "On successful scan, the app calls the backend to record attendance for the current student principal for the session encoded in the QR.",
+        "Student receives clear success/failure messaging in English (e.g., invalid QR, already checked in, not authorized).",
+        "If camera access is unavailable/denied, the UI provides a fallback to manually paste/enter the session code."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/student/StudentScanner.tsx",
+          "operation": "create",
+          "description": "Create the Student scanner page that uses the useQRScanner hook to open the camera, render a stable preview area, scan a session QR, and call the backend to mark attendance. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/student/ManualSessionEntry.tsx",
+          "operation": "create",
+          "description": "Add a manual session-code entry fallback UI used when camera is unavailable/denied and for accessibility; validates/decodes payload and triggers attendance scan. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/lib/errors/formatBackendError.ts",
+          "operation": "create",
+          "description": "Implement a small helper to map backend trap/errors into clear English messages for scanner and role-guard flows (e.g., invalid QR, already checked in, not authorized). Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/lib/qr/qrPayload.ts",
+          "operation": "modify",
+          "description": "Ensure QR payload parsing supports both camera-scanned strings and manually entered session codes, returning structured errors for invalid inputs. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/student/StudentScanner.tsx",
+          "operation": "modify",
+          "description": "Use the selected qr-code component hook (useQRScanner) for scanning and respect its UX constraints (preview dimensions, disabled buttons while loading, error display). Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Create Student dashboard showing the signed-in student’s details and a basic performance section derived from backend attendance data.",
+      "acceptanceCriteria": [
+        "Student dashboard displays student details tied to the authenticated principal.",
+        "Student dashboard includes a “Performance” section populated from backend data (minimum: attendance records for the student).",
+        "Students cannot view other students’ details (frontend routing and backend authorization enforce this)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/student/StudentDashboard.tsx",
+          "operation": "create",
+          "description": "Create the Student dashboard page that loads the signed-in student's details from the backend and displays a performance section (attendance history/summary) using shared Page layout. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/student/AttendanceHistory.tsx",
+          "operation": "create",
+          "description": "Create a component to render attendance records (session ID, status, timestamp) and a simple derived summary (e.g., present count/percentage) in English. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/auth/RequireRole.tsx",
+          "operation": "modify",
+          "description": "Ensure Student dashboard and scanner routes are guarded for Student role, and that attempts to access other students’ details are blocked with English messaging. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Add navigation and route structure for Entry, Faculty dashboard, Student dashboard, Student scanner, and sign-out.",
+      "acceptanceCriteria": [
+        "Top-level navigation allows moving between the pages relevant to the current role.",
+        "Sign-out returns the user to the login/entry flow and prevents access to protected routes until re-authenticated.",
+        "All user-facing labels and messages are in English."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/router.tsx",
+          "operation": "create",
+          "description": "Create the app route configuration (hash or browser routing as supported by the template) for Entry, Faculty dashboard, Student dashboard, and Student scanner; wire in RequireAuth/RequireRole guards. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/ui/TopNav.tsx",
+          "operation": "create",
+          "description": "Create a top navigation component that shows role-relevant links (Faculty vs Student) and a sign-out action; hide irrelevant items and keep all labels in English. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/ui/AppShell.tsx",
+          "operation": "modify",
+          "description": "Wire TopNav into the shared shell so navigation is available on all protected pages and includes a sign-out option. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/Entry.tsx",
+          "operation": "modify",
+          "description": "After successful login and role resolution/selection, route users to the correct dashboard and prevent navigation into protected routes while unauthenticated. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/auth/useAuthState.ts",
+          "operation": "modify",
+          "description": "Implement sign-out behavior that calls Internet Identity logout (clear) and clears React Query cached data so protected pages cannot render stale data after logout. Verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

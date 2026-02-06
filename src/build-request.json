@@ -1,0 +1,180 @@
+{
+  "kind": "build_request",
+  "title": "Role-based login with Faculty QR attendance and Student QR scanner + dashboards",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create and apply a cohesive visual theme across the app (colors, typography, spacing, layout) suitable for an academic attendance/performance portal, and keep the styling consistent on all pages.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "login page\n-1.faculty login-generate qr | student details\n 2.student login- attendence scanner-open scanner |   performance-student details dashboard"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All new pages share consistent typography, spacing, and component styling (buttons, cards, headers).",
+        "Theme does not rely on blue/purple as the primary palette."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement a login/entry flow that lets a user authenticate with Internet Identity and then choose a role: Faculty or Student. After role selection, route the user to the correct portal (Faculty dashboard or Student dashboard).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "login page\n-1.faculty login-generate qr | student details\n 2.student login- attendence scanner-open scanner |   performance-student details dashboard"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Unauthenticated users are prompted to sign in with Internet Identity before accessing Faculty/Student pages.",
+        "After signing in, the user can choose Faculty or Student role (or is shown their existing role if already set).",
+        "Role choice is persisted in the backend per authenticated principal and used to route/guard pages."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Add backend data models and APIs to support: (1) user role assignment (Faculty/Student), (2) basic student records, (3) attendance sessions, and (4) attendance scan records. Ensure only Faculty principals can create attendance sessions and view all student records.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "-1.faculty login-generate qr | student details\n 2.student login- attendence scanner-open scanner"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend provides query/update methods to: set/get caller role; create/list attendance sessions; record student attendance for a session; list student details (faculty-only) and fetch a student’s own details (student).",
+        "Authorization checks prevent a Student role from calling faculty-only APIs (e.g., create session, list all students).",
+        "Data persists across canister upgrades using stable storage patterns appropriate for the template (no external DB)."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Build a Faculty portal that includes: (a) a “Generate QR” attendance session creator that produces a QR code representing the newly created session, and (b) a student details view that lets faculty browse/search a student list and open a student detail panel/page.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "-1.faculty login-generate qr | student details"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Faculty can create a new attendance session and immediately see a QR code rendered on screen.",
+        "The QR payload includes enough data to identify the session when scanned (e.g., a session ID created by the backend).",
+        "Faculty can view a list of students and open a student’s details (at minimum: name and an identifier).",
+        "Non-faculty users cannot access the Faculty portal routes (guarded in UI and enforced by backend authorization)."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Build a Student portal attendance scanner page that opens the device camera (when supported) and scans the QR code to mark attendance for the signed-in student for that session.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "2.student login- attendence scanner-open scanner"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Student can click an “Open Scanner” control to request camera permission and start scanning.",
+        "On successful scan, the app calls the backend to record attendance for the current student principal for the session encoded in the QR.",
+        "Student receives clear success/failure messaging in English (e.g., invalid QR, already checked in, not authorized).",
+        "If camera access is unavailable/denied, the UI provides a fallback to manually paste/enter the session code."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Create a Student dashboard that shows (a) the student’s own details and (b) a simple performance view (e.g., attendance history and/or a basic performance summary) sourced from backend data.",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "performance-student details dashboard"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Student dashboard displays student details tied to the authenticated principal.",
+        "Student dashboard includes a “Performance” section populated from backend data (minimum: attendance records for the student).",
+        "Students cannot view other students’ details (frontend routing and backend authorization enforce this)."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Add app navigation and route structure to support: Login/Role selection, Faculty dashboard (QR generation + student details), Student dashboard, and Student scanner; include a sign-out option.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "login page\n-1.faculty login-generate qr | student details\n 2.student login- attendence scanner-open scanner |   performance-student details dashboard"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Top-level navigation allows moving between the pages relevant to the current role.",
+        "Sign-out returns the user to the login/entry flow and prevents access to protected routes until re-authenticated.",
+        "All user-facing labels and messages are in English."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Include basic seeded/demo student data for development/testing so the Faculty student list and Student dashboard can display meaningful content without manual data entry.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "student details"
+        ]
+      },
+      "acceptanceCriteria": [
+        "On a fresh deploy, the canister provides a small set of sample student records accessible to faculty.",
+        "A student principal that has the Student role can resolve to a student record (either via a simple mapping or a selectable link step), sufficient to demonstrate the dashboard and attendance flow."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor in backend/main.mo (no additional backend services).",
+    "Do not edit files under frontend/src/components/ui or other paths listed as immutable in SYSTEM_CONTEXT; compose them instead.",
+    "Use Internet Identity for authentication (no third-party auth providers).",
+    "Use English for any user-facing text."
+  ],
+  "nonGoals": [
+    "No third-party social login (Google/Facebook/GitHub) or external identity providers.",
+    "No real-time/live attendance updates (no WebSockets).",
+    "No external database integration.",
+    "No advanced grading/analytics beyond a basic performance summary derived from stored data."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Academic portal logo mark, minimalist line-art (app-logo.dim_512x512.png)",
+      "Subtle abstract campus-themed background pattern, low-contrast (login-bg.dim_1600x900.png)"
+    ],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

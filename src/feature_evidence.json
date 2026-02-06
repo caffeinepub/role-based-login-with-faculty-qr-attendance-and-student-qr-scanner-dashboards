@@ -1,0 +1,140 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-and-apply-a-cohesive-visual-theme-across-the-app-colors-typography-spacing-layout-suitable-for-an-academic-attendance-performance-portal-and-keep-the-styling-consistent-on-all-pages",
+      "featureTitle": "Create and apply a cohesive visual theme across the app (colors, typography, spacing, layout) suitable for an academic attendance/performance portal, and keep the styling consistent on all pages.",
+      "files": [
+        "frontend/index.css",
+        "frontend/src/main.tsx",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "camera@1.0.0",
+        "qr-code@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-login-entry-flow-that-lets-a-user-authenticate-with-internet-identity-and-then-choose-a-role-faculty-or-student-after-role-selection-route-the-user-to-the-correct-portal-faculty-dashboard-or-student-dashboard",
+      "featureTitle": "Implement a login/entry flow that lets a user authenticate with Internet Identity and then choose a role: Faculty or Student. After role selection, route the user to the correct portal (Faculty dashboard or Student dashboard).",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/hooks/useActor.ts",
+        "frontend/src/pages/Entry.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "camera@1.0.0",
+        "qr-code@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-faculty-portal-that-includes-a-a-generate-qr-attendance-session-creator-that-produces-a-qr-code-representing-the-newly-created-session-and-b-a-student-details-view-that-lets-faculty-browse-search-a-student-list-and-open-a-student-detail-panel-page",
+      "featureTitle": "Build a Faculty portal that includes: (a) a “Generate QR” attendance session creator that produces a QR code representing the newly created session, and (b) a student details view that lets faculty browse/search a student list and open a student detail panel/page.",
+      "files": [
+        "frontend/src/pages/faculty/FacultyDashboard.tsx",
+        "frontend/src/pages/faculty/GenerateSessionQRCard.tsx",
+        "frontend/src/pages/faculty/StudentDetailPanel.tsx",
+        "frontend/src/pages/faculty/StudentList.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "camera@1.0.0",
+        "qr-code@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-a-student-portal-attendance-scanner-page-that-opens-the-device-camera-when-supported-and-scans-the-qr-code-to-mark-attendance-for-the-signed-in-student-for-that-session",
+      "featureTitle": "Build a Student portal attendance scanner page that opens the device camera (when supported) and scans the QR code to mark attendance for the signed-in student for that session.",
+      "files": [
+        "frontend/src/pages/student/ManualSessionEntry.tsx",
+        "frontend/src/pages/student/StudentScanner.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "camera@1.0.0",
+        "qr-code@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-a-student-dashboard-that-shows-a-the-student-s-own-details-and-b-a-simple-performance-view-e-g-attendance-history-and-or-a-basic-performance-summary-sourced-from-backend-data",
+      "featureTitle": "Create a Student dashboard that shows (a) the student’s own details and (b) a simple performance view (e.g., attendance history and/or a basic performance summary) sourced from backend data.",
+      "files": [
+        "frontend/src/pages/student/AttendanceHistory.tsx",
+        "frontend/src/pages/student/StudentDashboard.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "camera@1.0.0",
+        "qr-code@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-app-navigation-and-route-structure-to-support-login-role-selection-faculty-dashboard-qr-generation-student-details-student-dashboard-and-student-scanner-include-a-sign-out-option",
+      "featureTitle": "Add app navigation and route structure to support: Login/Role selection, Faculty dashboard (QR generation + student details), Student dashboard, and Student scanner; include a sign-out option.",
+      "files": [
+        "frontend/src/pages/Entry.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "camera@1.0.0",
+        "qr-code@1.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

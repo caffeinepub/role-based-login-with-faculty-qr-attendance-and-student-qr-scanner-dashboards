@@ -1,0 +1,104 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "App for faculty and students with role-based login: faculty can generate QR codes for attendance and view student details; students can scan QR for attendance and view performance and student details dashboard.",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Academic portal logo mark, minimalist line-art (app-logo.dim_512x512.png)\n- Subtle abstract campus-themed background pattern, low-contrast (login-bg.dim_1600x900.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-and-apply-a-cohesive-visual-theme-across-the-app-colors-typography-spacing-layout-suitable-for-an-academic-attendance-performance-portal-and-keep-the-styling-consistent-on-all-pages",
+      "title": "Create and apply a cohesive visual theme across the app (colors, typography, spacing, layout) suitable for an academic attendance/performance portal, and keep the styling consistent on all pages.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-a-login-entry-flow-that-lets-a-user-authenticate-with-internet-identity-and-then-choose-a-role-faculty-or-student-after-role-selection-route-the-user-to-the-correct-portal-faculty-dashboard-or-student-dashboard",
+      "title": "Implement a login/entry flow that lets a user authenticate with Internet Identity and then choose a role: Faculty or Student. After role selection, route the user to the correct portal (Faculty dashboard or Student dashboard).",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-faculty-portal-that-includes-a-a-generate-qr-attendance-session-creator-that-produces-a-qr-code-representing-the-newly-created-session-and-b-a-student-details-view-that-lets-faculty-browse-search-a-student-list-and-open-a-student-detail-panel-page",
+      "title": "Build a Faculty portal that includes: (a) a “Generate QR” attendance session creator that produces a QR code representing the newly created session, and (b) a student details view that lets faculty browse/search a student list and open a student detail panel/page.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-student-portal-attendance-scanner-page-that-opens-the-device-camera-when-supported-and-scans-the-qr-code-to-mark-attendance-for-the-signed-in-student-for-that-session",
+      "title": "Build a Student portal attendance scanner page that opens the device camera (when supported) and scans the QR code to mark attendance for the signed-in student for that session.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-student-dashboard-that-shows-a-the-student-s-own-details-and-b-a-simple-performance-view-e-g-attendance-history-and-or-a-basic-performance-summary-sourced-from-backend-data",
+      "title": "Create a Student dashboard that shows (a) the student’s own details and (b) a simple performance view (e.g., attendance history and/or a basic performance summary) sourced from backend data.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-app-navigation-and-route-structure-to-support-login-role-selection-faculty-dashboard-qr-generation-student-details-student-dashboard-and-student-scanner-include-a-sign-out-option",
+      "title": "Add app navigation and route structure to support: Login/Role selection, Faculty dashboard (QR generation + student details), Student dashboard, and Student scanner; include a sign-out option.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Role-based login page with Faculty and Student login options",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Faculty portal: generate QR code (for attendance) and view student details",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Student portal: attendance scanner that opens camera/scanner to scan QR",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Student dashboard: performance view and student details",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Add backend data models and APIs to support: (1) user role assignment (Faculty/Student), (2) basic student records, (3) attendance sessions, and (4) attendance scan records. Ensure only Faculty principals can create attendance sessions and view all student records.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Include basic seeded/demo student data for development/testing so the Faculty student list and Student dashboard can display meaningful content without manual data entry.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "status": "pending"
+    }
+  ],
+  "projectName": "Role-based login with Faculty QR attendance and Student QR scanner + dashboards",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
